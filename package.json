@@ -1,0 +1,62 @@
+{
+  "name": "@arraypress/url",
+  "version": "1.0.0",
+  "description": "Links: absolute and canonical URLs from a site's base, the tracking taken out of a link offline (a port of swift-url-kit's URLStripper), and video and audio links read and embedded. Zero dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "npm run lint && npm run typecheck && node --test 'tests/**/*.test.js' && npm run duplication",
+    "lint": "eslint .",
+    "typecheck": "tsc -p . && tsc -p tsconfig.types.json && diff -r -x '*.js' .types src && rm -rf .types",
+    "types": "tsc -p tsconfig.types.json && cp -R .types/. src/ && rm -rf .types",
+    "duplication": "jscpd",
+    "golden": "node scripts/golden/diff.mjs"
+  },
+  "keywords": [
+    "url",
+    "canonical",
+    "absolute-url",
+    "seo",
+    "tracking",
+    "utm",
+    "privacy",
+    "clean-url",
+    "redirect",
+    "video",
+    "embed",
+    "youtube",
+    "vimeo",
+    "iframe"
+  ],
+  "author": "David Sherlock",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arraypress/url.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "jscpd": "^5.4.3",
+    "typescript": "^7.0.2"
+  }
+}
